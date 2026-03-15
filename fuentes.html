@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuentes y Referencias — Coste de Crianza en Madrid</title>
+<style>
+  :root {
+    --bg: #1b1f2e;
+    --surface: #252a3a;
+    --surface2: #2f3548;
+    --border: #3d4460;
+    --text: #e8eaf2;
+    --text-dim: #9da3b8;
+    --accent: #7b9bff;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    font-size: 17px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px;
+  }
+  header {
+    padding: 40px 0 32px;
+  }
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  header p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+  .back-link {
+    display: inline-block;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+  .back-link:hover { text-decoration: underline; }
+
+  .source-group {
+    margin-bottom: 32px;
+  }
+  .source-group h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .source-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 8px;
+  }
+  .source-card .source-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+  .source-card .source-name a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .source-card .source-name a:hover { text-decoration: underline; }
+  .source-card .source-usage {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+  }
+
+  .methodology {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .methodology h2 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+  .methodology ul {
+    padding-left: 20px;
+  }
+  .methodology li {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: var(--text-dim);
+  }
+
+  .tax-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .tax-section h2 { font-size: 1.1rem; margin-bottom: 12px; }
+  .tax-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+  .tax-table th {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--surface2);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--text-dim);
+  }
+  .tax-table td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .tax-table .amount {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back-link">&larr; Volver al resumen</a>
+
+  <header>
+    <h1>Fuentes y Referencias</h1>
+    <p>Todas las fuentes utilizadas para construir la proyeccion de costes. Datos recopilados en marzo 2026.</p>
+  </header>
+
+  <!-- Methodology -->
+  <div class="methodology">
+    <h2>Metodologia general</h2>
+    <ul>
+      <li><strong>Perfil modelado:</strong> familia en zona norte de Madrid (Las Tablas / Sanchinarro / Montecarmelo). Colegio privado. Gasto moderado. Ambos padres trabajan.</li>
+      <li><strong>Periodo:</strong> desde el nacimiento (junio 2026) hasta los 18 anos (2044). Guarderia desde el mes 8.</li>
+      <li><strong>Precios constantes:</strong> no se aplica ajuste por inflacion. Todos los valores estan en euros de 2025-2026.</li>
+      <li><strong>Referencia educativa:</strong> Liceo Europeo (Alcobendas) para colegio privado; Nemomarlin Las Tablas para guarderia.</li>
+      <li><strong>Alimentacion:</strong> basada en el informe Save the Children "Coste de la Crianza 2024" con ajuste del +12% para Madrid.</li>
+      <li><strong>Beneficios fiscales:</strong> calculados de forma conservadora. No se incluye el ahorro marginal del minimo por descendiente (depende del tipo marginal de cada familia).</li>
+    </ul>
+  </div>
+
+  <!-- Tax benefits detail -->
+  <div class="tax-section">
+    <h2>Detalle de beneficios fiscales aplicados</h2>
+    <table class="tax-table">
+      <thead>
+        <tr><th>Concepto</th><th>Importe</th><th>Periodo</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Deduccion por maternidad (estatal)</td>
+          <td class="amount">1.200 EUR/ano</td>
+          <td>Hijo menor de 3 anos, madre trabajadora</td>
+        </tr>
+        <tr>
+          <td>Incremento guarderia (estatal)</td>
+          <td class="amount">Hasta 1.000 EUR/ano</td>
+          <td>Hijo menor de 3 anos en guarderia autorizada</td>
+        </tr>
+        <tr>
+          <td>Deduccion nacimiento — Comunidad de Madrid</td>
+          <td class="amount">721,70 EUR/ano</td>
+          <td>Ano de nacimiento + 2 anos siguientes</td>
+        </tr>
+        <tr>
+          <td>Deduccion gastos educativos — Madrid (15% escolaridad)</td>
+          <td class="amount">Max ~928 EUR/ano</td>
+          <td>Desde Infantil hasta Bachillerato</td>
+        </tr>
+        <tr>
+          <td>Minimo por descendiente (IRPF)</td>
+          <td class="amount">2.400-5.200 EUR exentos</td>
+          <td>Toda la minoria de edad (no contabilizado como deduccion directa)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Source groups -->
+  <div class="source-group">
+    <h2>Educacion</h2>
+    <div class="source-card">
+      <div class="source-name"><a href="https://liceo-europeo.es/honorarios/" target="_blank" rel="noopener">Liceo Europeo — Tarifas 2025-2026</a></div>
+      <div class="source-usage">Cuotas colegio privado por etapa: 8.840 EUR (Infantil 3 anos) a 13.950 EUR (2o Bachillerato). Comedor incluido.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://brainsnursery.com/en/fares/" target="_blank" rel="noopener">Brains Nursery — Tarifas</a></div>
+      <div class="source-usage">Referencia guarderia privada zona norte: 633-699 EUR/mes + 222 EUR/mes comedor.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.micole.net/madrid/madrid/escuela-infantil-nemomarlin-las-tablas" target="_blank" rel="noopener">Nemomarlin Las Tablas (Micole)</a></div>
+      <div class="source-usage">Guarderia en Las Tablas, rango 300-700 EUR/mes.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.ocu.org/consumo-familia/bebes/informe/gastos-vuelta-cole" target="_blank" rel="noopener">OCU — Gastos vuelta al cole</a></div>
+      <div class="source-usage">Libros ~203 EUR/ano, uniformes 200-415 EUR/ano.</div>
+    </div>
+  </div>
+
+  <div class="source-group">
+    <h2>Salud</h2>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.polizamedica.es/seguros/salud/seguro-medico-ninos" target="_blank" rel="noopener">PolizaMedica — Seguro Medico Ninos</a></div>
+      <div class="source-usage">Seguro privado ninos: 25-40 EUR/mes sin copago.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://selectra.es/seguros/seguros-salud/seguro-medico-familiar" target="_blank" rel="noopener">Selectra — Seguro Medico Familiar 2026</a></div>
+      <div class="source-usage">Comparativa Sanitas, Adeslas, DKV para menores.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.eleconomista.es/salud-bienestar/noticias/13095941/11/24/cuanto-cuesta-un-seguro-medico.html" target="_blank" rel="noopener">El Economista — Precios Seguros Medicos</a></div>
+      <div class="source-usage">Rango precios por aseguradora.</div>
+    </div>
+  </div>
+
+  <div class="source-group">
+    <h2>Alimentacion y productos bebe</h2>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.savethechildren.es/coste-de-la-crianza" target="_blank" rel="noopener">Save the Children — Coste de la Crianza 2024</a></div>
+      <div class="source-usage">Gasto alimentario por tramo de edad. Referencia principal para costes por categoria.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://madrina.org/un-hijo-como-articulo-de-lujo/" target="_blank" rel="noopener">Fundacion Madrina — Coste Hijo</a></div>
+      <div class="source-usage">Media mensual alimentacion bebe: 68 EUR formula + 60 EUR potitos + 10 EUR cereales.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://fpnvalencia.es/blog/gasto-panales-mensual/" target="_blank" rel="noopener">FPN Valencia — Gasto Panales Mensual</a></div>
+      <div class="source-usage">Consumo panales: ~2.900 unidades primer ano.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.elespanol.com/sociedad/consumo/20241012/supermercado-panales-baratos-mercado-centimos-unidad-llevan-gratis-casa/891410951_0.html" target="_blank" rel="noopener">El Espanol — Panales mas baratos</a></div>
+      <div class="source-usage">Precios por unidad: Deliplus 0,16 EUR, Dodot 0,20-0,35 EUR.</div>
+    </div>
+  </div>
+
+  <div class="source-group">
+    <h2>Extraescolares y campamentos</h2>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.madrid.es/portales/munimadrid/es/Inicio/Educacion-y-empleo/Escuelas-Municipales-de-Musica-y-Danza/" target="_blank" rel="noopener">Ayuntamiento de Madrid — Escuelas Municipales de Musica</a></div>
+      <div class="source-usage">Escuelas municipales: 15-41 EUR/mes.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.madrid.es/UnidadesDescentralizadas/Deportes/Colecciones/ficheros/TarifasD/Tarifas_deportivas.pdf" target="_blank" rel="noopener">Madrid CDM — Tarifas Deportivas 2025</a></div>
+      <div class="source-usage">Deportes municipales: 13-32,50 EUR/mes menores 14 anos.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.campamentum.com/camp-urbano-de-verano-tres-olivos-2025-madrid-22811/" target="_blank" rel="noopener">Campamentum — Camp. Tres Olivos</a></div>
+      <div class="source-usage">Campamento urbano zona Las Tablas: 150 EUR/semana.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://aventurama.es/campamentos-de-verano/" target="_blank" rel="noopener">Aventurama</a></div>
+      <div class="source-usage">Campamento residencial: 445-725 EUR/quincena.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://rockbotic.com/madrid/actividad/clases-extraescolares-de-robotica/" target="_blank" rel="noopener">Rockbotic — Robotica</a></div>
+      <div class="source-usage">Extraescolares robotica/STEM: 40-47 EUR/mes.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://aprendeingles.grupovaughan.com/blog-de-vaughan/costes-de-cursos-y-clases-de-ingles-en-espa%C3%B1a-2025" target="_blank" rel="noopener">Grupo Vaughan — Costes Ingles 2025</a></div>
+      <div class="source-usage">Academias ingles ninos: 70-160 EUR/mes.</div>
+    </div>
+  </div>
+
+  <div class="source-group">
+    <h2>Viajes y ocio</h2>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.edreams.es/blog/volar-con-bebes-tarifas-normas/" target="_blank" rel="noopener">eDreams — Volar con bebes</a></div>
+      <div class="source-usage">Vuelos menores de 2 anos: 10-25% tarifa adulto (regazo). Desde 2 anos: tarifa completa en low-cost.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://lobemark.com/marketing/la-venta-de-juguetes-en-espana-busca-alcanzar-los-221-euros-por-nino-en-2024-nid-11435" target="_blank" rel="noopener">Lobemark — Venta Juguetes Espana</a></div>
+      <div class="source-usage">Gasto medio juguetes: ~200 EUR/nino/ano.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://gacetinmadrid.com/2025/12/19/primer-movil-10-anos-unicef/" target="_blank" rel="noopener">UNICEF / Gacetin Madrid — Primer Movil</a></div>
+      <div class="source-usage">Edad media primer movil en Espana: 10,8-12 anos.</div>
+    </div>
+  </div>
+
+  <div class="source-group">
+    <h2>Cuidado y otros</h2>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.sitly.es/blog/precio-canguro-tarifas-cuidar-ninos" target="_blank" rel="noopener">Sitly — Precio Canguro</a></div>
+      <div class="source-usage">Canguro Madrid: media 10,12 EUR/hora.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.babysits.es/recursos-para-la-comunidad/1961/tarifa-media-de-un-canguro-en-espa%C3%B1a-edici%C3%B3n-2025/" target="_blank" rel="noopener">Babysits — Tarifas 2025</a></div>
+      <div class="source-usage">Rango 8-12 EUR/hora.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://institutosantalucia.es/actualidad/educacion-financiera/paga-semanal-a-los-hijos-cuanto-se-debe-dar/" target="_blank" rel="noopener">Instituto Santa Lucia — Paga Hijos</a></div>
+      <div class="source-usage">Paga: 3 EUR/semana (menores de 10) hasta 15-20 EUR/semana (16-18 anos).</div>
+    </div>
+  </div>
+
+  <div class="source-group">
+    <h2>Beneficios fiscales</h2>
+    <div class="source-card">
+      <div class="source-name"><a href="https://sede.agenciatributaria.gob.es/Sede/ciudadanos-familias-personas-discapacidad/deducciones-relacionadas-hijos-descendientes/deduccion-maternidad/incremento-deduccion-maternidad-gastos-guarderia.html" target="_blank" rel="noopener">AEAT — Deduccion Maternidad + Guarderia</a></div>
+      <div class="source-usage">Deduccion maternidad: 1.200 EUR/ano + 1.000 EUR guarderia (hijo menor de 3 anos).</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024-deducciones-autonomicas/comunidad-madrid/gastos-educativos.html" target="_blank" rel="noopener">AEAT — Deducciones Madrid Gastos Educativos</a></div>
+      <div class="source-usage">15% escolaridad + 15% idiomas + 5% uniforme (max ~928 EUR/hijo).</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.vozpopuli.com/economia/todas-las-deducciones-autonomicas-de-madrid-en-la-renta-2026-721-euros-por-hijo-o-hasta-1000-euros-por-alquiler.html" target="_blank" rel="noopener">Voz Populi — Deducciones Madrid Renta 2026</a></div>
+      <div class="source-usage">Deduccion nacimiento Madrid: 721,70 EUR/ano (3 primeros anos).</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Noticias/Abierto-el-plazo-para-solicitar-la-beca-infantil-plus-del-curso-2025-2026/" target="_blank" rel="noopener">Ayuntamiento Madrid — Beca Infantil Plus</a></div>
+      <div class="source-usage">Beca guarderia: 118-385 EUR/mes segun renta (no aplicada al modelo por depender del tramo).</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.alariaescuelasinfantiles.es/cheque-guarderia-madrid-177-euros-mes-beca-cam/" target="_blank" rel="noopener">Cheque Guarderia CAM</a></div>
+      <div class="source-usage">177 EUR/mes si renta per capita menor de 35.913 EUR (no aplicada al modelo por depender de renta).</div>
+    </div>
+  </div>
+
+  <div class="source-group">
+    <h2>Informes generales</h2>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.savethechildren.es/sites/default/files/2024-12/El_coste_de_la_crianza_2024_ok.pdf" target="_blank" rel="noopener">Save the Children — El Coste de la Crianza 2024 (PDF)</a></div>
+      <div class="source-usage">Coste medio mensual por tramo: 609 EUR (0-3), 713 EUR (4-6), 812 EUR (7-12), 736 EUR (13-17). Base nacional.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.bankinter.com/blog/finanzas-personales/cuanto-cuesta-criar-hijo" target="_blank" rel="noopener">Bankinter — Cuanto cuesta criar un hijo</a></div>
+      <div class="source-usage">Referencia general costes crianza Espana.</div>
+    </div>
+    <div class="source-card">
+      <div class="source-name"><a href="https://www.cuentasclaras.es/actualidad/cuanto-cuesta-tener-un-hijo-en-espana/" target="_blank" rel="noopener">ABANCA — Cuanto cuesta tener un hijo 2026</a></div>
+      <div class="source-usage">Contexto general de costes actualizados.</div>
+    </div>
+  </div>
+
+  <footer>
+    Datos recopilados en marzo 2026. Precios sujetos a cambios anuales.
+  </footer>
+</div>
+
+</body>
+</html>

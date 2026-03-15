@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coste de Crianza en Madrid — 0 a 18 años</title>
+<style>
+  :root {
+    --bg: #1b1f2e;
+    --surface: #252a3a;
+    --surface2: #2f3548;
+    --border: #3d4460;
+    --text: #e8eaf2;
+    --text-dim: #9da3b8;
+    --accent: #7b9bff;
+    --accent2: #5bd6cd;
+    --green: #5bd6cd;
+    --red: #ff7b7b;
+    --orange: #ffb35e;
+    --purple: #c0a5ff;
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    font-size: 17px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 48px 0 32px;
+  }
+  header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  header p {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  header .tag {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-top: 12px;
+  }
+
+  /* KPI cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+  }
+  .kpi .value {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+  .kpi .label {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .kpi.highlight { border-color: var(--accent); }
+  .kpi.highlight .value { color: var(--accent); }
+
+  /* Chart area */
+  .chart-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .chart-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 90px;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .bar-row:hover { background: var(--surface2); }
+  .bar-row .age-label {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .bar-row .bar-track {
+    height: 28px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-row .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    white-space: nowrap;
+  }
+  .bar-row .bar-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-row.active { background: var(--surface2); }
+
+  /* Stage colors */
+  .stage-guarderia { background: linear-gradient(90deg, #6c8cff, #5a7af0); }
+  .stage-infantil { background: linear-gradient(90deg, #b197fc, #9775e0); }
+  .stage-primaria { background: linear-gradient(90deg, #4ecdc4, #3db8b0); }
+  .stage-eso { background: linear-gradient(90deg, #ffa94d, #e6953a); }
+  .stage-bach { background: linear-gradient(90deg, #ff6b6b, #e05555); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  /* Detail panel */
+  .detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    cursor: pointer;
+  }
+  .detail-header h3 { font-size: 1.2rem; }
+  .detail-header .close-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+  .detail-body {
+    padding: 0 24px 24px;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  .detail-item .cat-name { color: var(--text-dim); }
+  .detail-item .cat-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .detail-item.subtotal {
+    background: transparent;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 4px;
+    padding-top: 14px;
+  }
+  .detail-item.subtotal .cat-name { color: var(--text); font-weight: 600; }
+  .detail-item.benefit .cat-value { color: var(--green); }
+  .detail-item.net .cat-value { color: var(--accent); font-size: 1.05rem; }
+
+  .detail-sub {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 10px 14px;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  .detail-sub-title {
+    grid-column: 1 / -1;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 2px;
+  }
+  .detail-sub-item {
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .detail-sub-item span:first-child { color: var(--text-dim); font-size: 0.75rem; }
+  .detail-sub-item span:last-child { font-weight: 600; }
+
+  /* Category notes */
+  .notes-section {
+    margin-bottom: 40px;
+  }
+  .notes-section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .note-header {
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    font-size: 1.05rem;
+  }
+  .note-header:hover { background: var(--surface2); }
+  .note-chevron {
+    color: var(--text-dim);
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+  }
+  .note-card.open .note-chevron { transform: rotate(180deg); }
+  .note-body {
+    display: none;
+    padding: 0 20px 16px;
+    font-size: 1rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .note-card.open .note-body { display: block; }
+
+  /* Cumulative section */
+  .cumulative-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .cumulative-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+  }
+  .cum-chart {
+    position: relative;
+    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    padding-bottom: 24px;
+  }
+  .cum-bar-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .cum-bar {
+    width: 100%;
+    max-width: 40px;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.4s ease;
+    cursor: pointer;
+    position: relative;
+  }
+  .cum-bar:hover { opacity: 0.85; }
+  .cum-label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    margin-top: 6px;
+    text-align: center;
+  }
+  .cum-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .cum-bar:hover .cum-tooltip { display: block; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 1rem;
+  }
+  footer a:hover { text-decoration: underline; }
+  footer .disclaimer {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    margin-top: 8px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Hidden by default */
+  .hidden { display: none !important; }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    header h1 { font-size: 1.5rem; }
+    .kpi .value { font-size: 1.4rem; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 60px 1fr 75px; }
+    .bar-row .age-label { font-size: 0.75rem; }
+    .detail-sub { grid-template-columns: 1fr 1fr; }
+    .cum-label { font-size: 0.55rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Coste de Crianza en Madrid</h1>
+    <p>Proyeccion detallada del coste de criar un hijo en la zona norte de Madrid, desde el nacimiento hasta los 18 anos. Colegio privado, gasto moderado.</p>
+    <span class="tag">Datos 2025-2026 &middot; Precios constantes</span>
+  </header>
+
+  <!-- KPIs -->
+  <div class="kpi-grid" id="kpis"></div>
+
+  <!-- Bar chart -->
+  <div class="chart-section">
+    <h2>Coste neto anual por edad</h2>
+    <div class="bar-chart" id="barChart"></div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot stage-guarderia"></div>Guarderia (0-2)</div>
+      <div class="legend-item"><div class="legend-dot stage-infantil"></div>Infantil (3-5)</div>
+      <div class="legend-item"><div class="legend-dot stage-primaria"></div>Primaria (6-11)</div>
+      <div class="legend-item"><div class="legend-dot stage-eso"></div>ESO (12-15)</div>
+      <div class="legend-item"><div class="legend-dot stage-bach"></div>Bachillerato (16-17)</div>
+    </div>
+  </div>
+
+  <!-- Year detail (shown on click) -->
+  <div class="detail-panel hidden" id="detailPanel">
+    <div class="detail-header" onclick="closeDetail()">
+      <h3 id="detailTitle">Detalle</h3>
+      <button class="close-btn">&times;</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+
+  <!-- Cumulative chart -->
+  <div class="cumulative-section">
+    <h2>Coste neto acumulado</h2>
+    <div class="cum-chart" id="cumChart"></div>
+  </div>
+
+  <!-- Category notes -->
+  <div class="notes-section">
+    <h2>Metodologia por categoria</h2>
+    <div id="notesContainer"></div>
+  </div>
+
+  <footer>
+    <a href="fuentes.html">Ver todas las fuentes y referencias &rarr;</a>
+    <p class="disclaimer">Estimaciones basadas en datos publicos de 2025-2026. Los costes reales pueden variar segun elecciones especificas de colegio, estilo de vida y evolucion de precios. No se incluye ajuste por inflacion.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    age: 0, year: "2026-27", stage: "Guarderia (5 meses)", stageClass: "guarderia",
+    edu: { cuotas: 3500, comedor: 0, transporte: 0, uniforme: 0, libros: 0 },
+    salud: 360, alimentacion: 1560, panales: 960, ropa: 900,
+    extra: 0, campamentos: 0, viajes: 200, ocio: 360, canguro: 1440, otros: 350,
+    beneficios: -2922
+  },
+  {
+    age: 1, year: "2027-28", stage: "Guarderia", stageClass: "guarderia",
+    edu: { cuotas: 8400, comedor: 0, transporte: 0, uniforme: 0, libros: 0 },
+    salud: 360, alimentacion: 1320, panales: 780, ropa: 900,
+    extra: 0, campamentos: 0, viajes: 300, ocio: 420, canguro: 1800, otros: 300,
+    beneficios: -2922
+  },
+  {
+    age: 2, year: "2028-29", stage: "Guarderia", stageClass: "guarderia",
+    edu: { cuotas: 8400, comedor: 0, transporte: 0, uniforme: 0, libros: 0 },
+    salud: 360, alimentacion: 1080, panales: 480, ropa: 850,
+    extra: 0, campamentos: 0, viajes: 350, ocio: 420, canguro: 1200, otros: 300,
+    beneficios: -2922
+  },
+  {
+    age: 3, year: "2029-30", stage: "Infantil (colegio privado)", stageClass: "infantil",
+    edu: { cuotas: 8840, comedor: 0, transporte: 1550, uniforme: 300, libros: 212 },
+    salud: 420, alimentacion: 1320, panales: 0, ropa: 700,
+    extra: 600, campamentos: 700, viajes: 500, ocio: 600, canguro: 600, otros: 250,
+    beneficios: -1649
+  },
+  {
+    age: 4, year: "2030-31", stage: "Infantil", stageClass: "infantil",
+    edu: { cuotas: 9120, comedor: 0, transporte: 1550, uniforme: 250, libros: 212 },
+    salud: 420, alimentacion: 1380, panales: 0, ropa: 700,
+    extra: 800, campamentos: 800, viajes: 600, ocio: 720, canguro: 600, otros: 250,
+    beneficios: -1649
+  },
+  {
+    age: 5, year: "2031-32", stage: "Infantil", stageClass: "infantil",
+    edu: { cuotas: 9120, comedor: 0, transporte: 1550, uniforme: 250, libros: 212 },
+    salud: 420, alimentacion: 1440, panales: 0, ropa: 650,
+    extra: 900, campamentos: 900, viajes: 700, ocio: 720, canguro: 600, otros: 250,
+    beneficios: -1649
+  },
+  {
+    age: 6, year: "2032-33", stage: "1o Primaria", stageClass: "primaria",
+    edu: { cuotas: 9660, comedor: 0, transporte: 1550, uniforme: 280, libros: 250 },
+    salud: 420, alimentacion: 1500, panales: 0, ropa: 600,
+    extra: 1200, campamentos: 1000, viajes: 800, ocio: 840, canguro: 720, otros: 300,
+    beneficios: -928
+  },
+  {
+    age: 7, year: "2033-34", stage: "2o Primaria", stageClass: "primaria",
+    edu: { cuotas: 9660, comedor: 0, transporte: 1550, uniforme: 280, libros: 250 },
+    salud: 420, alimentacion: 1560, panales: 0, ropa: 600,
+    extra: 1500, campamentos: 1100, viajes: 900, ocio: 900, canguro: 720, otros: 350,
+    beneficios: -928
+  },
+  {
+    age: 8, year: "2034-35", stage: "3o Primaria", stageClass: "primaria",
+    edu: { cuotas: 9900, comedor: 0, transporte: 1550, uniforme: 280, libros: 250 },
+    salud: 420, alimentacion: 1620, panales: 0, ropa: 600,
+    extra: 1800, campamentos: 1200, viajes: 1000, ocio: 960, canguro: 720, otros: 400,
+    beneficios: -928
+  },
+  {
+    age: 9, year: "2035-36", stage: "4o Primaria", stageClass: "primaria",
+    edu: { cuotas: 9900, comedor: 0, transporte: 1550, uniforme: 280, libros: 250 },
+    salud: 420, alimentacion: 1680, panales: 0, ropa: 600,
+    extra: 2000, campamentos: 1300, viajes: 1100, ocio: 1020, canguro: 360, otros: 400,
+    beneficios: -928
+  },
+  {
+    age: 10, year: "2036-37", stage: "5o Primaria", stageClass: "primaria",
+    edu: { cuotas: 10200, comedor: 0, transporte: 1550, uniforme: 300, libros: 280 },
+    salud: 420, alimentacion: 1740, panales: 0, ropa: 650,
+    extra: 2200, campamentos: 1400, viajes: 1200, ocio: 1080, canguro: 360, otros: 500,
+    beneficios: -928
+  },
+  {
+    age: 11, year: "2037-38", stage: "6o Primaria", stageClass: "primaria",
+    edu: { cuotas: 10200, comedor: 0, transporte: 1550, uniforme: 300, libros: 280 },
+    salud: 420, alimentacion: 1800, panales: 0, ropa: 650,
+    extra: 2400, campamentos: 1500, viajes: 1300, ocio: 1140, canguro: 360, otros: 500,
+    beneficios: -928
+  },
+  {
+    age: 12, year: "2038-39", stage: "1o ESO", stageClass: "eso",
+    edu: { cuotas: 11450, comedor: 0, transporte: 1550, uniforme: 350, libros: 300 },
+    salud: 420, alimentacion: 1860, panales: 0, ropa: 750,
+    extra: 2600, campamentos: 1600, viajes: 1500, ocio: 1200, canguro: 0, otros: 600,
+    beneficios: -928
+  },
+  {
+    age: 13, year: "2039-40", stage: "2o ESO", stageClass: "eso",
+    edu: { cuotas: 11450, comedor: 0, transporte: 1550, uniforme: 350, libros: 300 },
+    salud: 420, alimentacion: 1920, panales: 0, ropa: 800,
+    extra: 2800, campamentos: 1700, viajes: 1600, ocio: 1260, canguro: 0, otros: 650,
+    beneficios: -928
+  },
+  {
+    age: 14, year: "2040-41", stage: "3o ESO", stageClass: "eso",
+    edu: { cuotas: 11950, comedor: 0, transporte: 1550, uniforme: 350, libros: 300 },
+    salud: 420, alimentacion: 1980, panales: 0, ropa: 850,
+    extra: 2800, campamentos: 1800, viajes: 1800, ocio: 1500, canguro: 0, otros: 700,
+    beneficios: -928
+  },
+  {
+    age: 15, year: "2041-42", stage: "4o ESO", stageClass: "eso",
+    edu: { cuotas: 11950, comedor: 0, transporte: 1550, uniforme: 350, libros: 320 },
+    salud: 420, alimentacion: 2040, panales: 0, ropa: 900,
+    extra: 2800, campamentos: 1900, viajes: 2000, ocio: 1560, canguro: 0, otros: 800,
+    beneficios: -928
+  },
+  {
+    age: 16, year: "2042-43", stage: "1o Bachillerato", stageClass: "bach",
+    edu: { cuotas: 13500, comedor: 0, transporte: 1550, uniforme: 400, libros: 350 },
+    salud: 420, alimentacion: 2040, panales: 0, ropa: 950,
+    extra: 2400, campamentos: 2000, viajes: 2200, ocio: 1620, canguro: 0, otros: 850,
+    beneficios: -928
+  },
+  {
+    age: 17, year: "2043-44", stage: "2o Bachillerato", stageClass: "bach",
+    edu: { cuotas: 13950, comedor: 0, transporte: 1550, uniforme: 400, libros: 380 },
+    salud: 420, alimentacion: 2040, panales: 0, ropa: 950,
+    extra: 2000, campamentos: 2000, viajes: 2500, ocio: 1680, canguro: 0, otros: 900,
+    beneficios: -928
+  }
+];
+
+const NOTES = [
+  { title: "Educacion", body: "Guarderia ~700 EUR/mes (referencia Nemomarlin Las Tablas). Colegio privado: referencia Liceo Europeo (Alcobendas), comedor incluido en cuota. Transporte escolar ~155 EUR/mes x 10 meses. Uniforme y libros segun OCU y media de colegios privados de la zona norte." },
+  { title: "Salud", body: "Seguro privado sin copago (tipo Adeslas Plena o Sanitas): 30-40 EUR/mes por hijo. Se mantiene relativamente estable durante toda la infancia. No se incluyen gastos no cubiertos (ortodoncia, gafas) que serian puntuales." },
+  { title: "Alimentacion", body: "Incluye formula y potitos (0-2 anos) y el coste incremental alimentario por anadir un hijo a la unidad familiar. Basado en el informe Save the Children 'Coste de la Crianza 2024' con ajuste al alza del 12% para Madrid capital." },
+  { title: "Panales e higiene", body: "Consumo medio de ~8 panales/dia el primer ano bajando a ~4/dia el tercer ano. Marca media (Dodot Basico + productos de higiene). Se elimina al cumplir 3 anos (control de esfinteres)." },
+  { title: "Ropa y calzado", body: "Gasto moderado. Incluye 3-4 pares de zapatos al ano. Fuentes: Save the Children + INE datos de consumo familiar. El coste sube en la adolescencia por tallas mas grandes y preferencias de marca." },
+  { title: "Extraescolares", body: "1-2 actividades (3-6 anos), 2-3 actividades (7-12 anos, pico de actividad), 1-2 especializadas (13-18 anos). Mix de oferta municipal (~15-30 EUR/mes) y privada (~80-160 EUR/mes). Incluye musica, deporte, idiomas y actividades STEM." },
+  { title: "Campamentos de verano", body: "Desde los 3 anos. Campamentos urbanos en la zona (~150 EUR/semana) y residenciales (~350 EUR/semana). Media de 3-4 semanas al ano. Necesarios para cubrir el periodo estival cuando ambos padres trabajan." },
+  { title: "Viajes (incremental)", body: "Solo el coste adicional por el hijo, no el presupuesto familiar total. Vuelos gratuitos en regazo hasta los 2 anos; tarifa adulta completa desde los 2 en low-cost. Suplemento cama extra en hoteles ~20-40 EUR/noche. Entradas, comidas, etc." },
+  { title: "Ocio, juguetes y tecnologia", body: "Juguetes (~200 EUR/ano, concentrado en Reyes/cumpleanos), libros (~100 EUR/ano), fiestas de cumpleanos (~200-350 EUR), streaming incremental (~10-15 EUR/mes). Tablet propia desde ~8 anos (~200 EUR), primer movil desde ~12 anos (~250 EUR + plan ~15 EUR/mes)." },
+  { title: "Canguro", body: "Tarifa media en Madrid: ~10 EUR/hora. Estimado 2-4 noches/mes en edades 0-2, bajando progresivamente. Se elimina alrededor de los 12 anos cuando el nino ya puede quedarse solo periodos cortos." },
+  { title: "Otros", body: "Incluye: muebles infantiles amortizados (cuna, cama, escritorio), excursiones escolares (50-150 EUR en infantil, hasta 400 EUR en viaje fin de curso de ESO), y paga semanal (desde ~8 anos: 3 EUR/semana, hasta ~20 EUR/semana a los 17)." }
+];
+
+// Helpers
+function fmt(n) {
+  return n.toLocaleString('es-ES') + ' \u20AC';
+}
+
+function grossOf(d) {
+  const eduTotal = d.edu.cuotas + d.edu.comedor + d.edu.transporte + d.edu.uniforme + d.edu.libros;
+  return eduTotal + d.salud + d.alimentacion + d.panales + d.ropa + d.extra + d.campamentos + d.viajes + d.ocio + d.canguro + d.otros;
+}
+
+function netOf(d) {
+  return grossOf(d) + d.beneficios;
+}
+
+// Compute derived values
+const grosses = DATA.map(grossOf);
+const nets = DATA.map(netOf);
+const totalGross = grosses.reduce((a, b) => a + b, 0);
+const totalBenefits = DATA.reduce((a, d) => a + d.beneficios, 0);
+const totalNet = nets.reduce((a, b) => a + b, 0);
+const maxNet = Math.max(...nets);
+
+let cumulative = [];
+nets.reduce((acc, n, i) => { cumulative[i] = acc + n; return cumulative[i]; }, 0);
+
+// Render KPIs
+document.getElementById('kpis').innerHTML = `
+  <div class="kpi highlight">
+    <div class="value">${fmt(totalNet)}</div>
+    <div class="label">Coste neto total (18 anos)</div>
+  </div>
+  <div class="kpi">
+    <div class="value">${fmt(Math.round(totalNet / 216))}</div>
+    <div class="label">Media mensual</div>
+  </div>
+  <div class="kpi">
+    <div class="value">${fmt(Math.abs(totalBenefits))}</div>
+    <div class="label">Ahorro fiscal total</div>
+  </div>
+  <div class="kpi">
+    <div class="value">${fmt(nets[17])}</div>
+    <div class="label">Ano mas caro (edad 17)</div>
+  </div>
+`;
+
+// Render bar chart
+const barChart = document.getElementById('barChart');
+DATA.forEach((d, i) => {
+  const pct = (nets[i] / maxNet * 100).toFixed(1);
+  const row = document.createElement('div');
+  row.className = 'bar-row';
+  row.dataset.index = i;
+  row.innerHTML = `
+    <span class="age-label">${d.age} anos</span>
+    <div class="bar-track">
+      <div class="bar-fill stage-${d.stageClass}" style="width:${pct}%"></div>
+    </div>
+    <span class="bar-value">${fmt(nets[i])}</span>
+  `;
+  row.addEventListener('click', () => showDetail(i));
+  barChart.appendChild(row);
+});
+
+// Render cumulative chart
+const cumChart = document.getElementById('cumChart');
+const maxCum = cumulative[17];
+DATA.forEach((d, i) => {
+  const h = (cumulative[i] / maxCum * 160).toFixed(0);
+  const wrap = document.createElement('div');
+  wrap.className = 'cum-bar-wrap';
+  wrap.innerHTML = `
+    <div class="cum-bar stage-${d.stageClass}" style="height:${h}px">
+      <div class="cum-tooltip">${fmt(cumulative[i])}</div>
+    </div>
+    <span class="cum-label">${d.age}</span>
+  `;
+  cumChart.appendChild(wrap);
+});
+
+// Detail panel
+function showDetail(i) {
+  const d = DATA[i];
+  const panel = document.getElementById('detailPanel');
+  const eduTotal = d.edu.cuotas + d.edu.comedor + d.edu.transporte + d.edu.uniforme + d.edu.libros;
+
+  document.getElementById('detailTitle').textContent = `Edad ${d.age} — ${d.stage} (${d.year})`;
+
+  const items = [
+    { label: 'Educacion (total)', value: eduTotal, sub: [
+      { label: 'Cuotas', value: d.edu.cuotas },
+      { label: 'Comedor', value: d.edu.comedor },
+      { label: 'Transporte', value: d.edu.transporte },
+      { label: 'Uniforme', value: d.edu.uniforme },
+      { label: 'Libros/Material', value: d.edu.libros },
+    ]},
+    { label: 'Salud (seguro)', value: d.salud },
+    { label: 'Alimentacion', value: d.alimentacion },
+    { label: 'Panales e higiene', value: d.panales },
+    { label: 'Ropa y calzado', value: d.ropa },
+    { label: 'Extraescolares', value: d.extra },
+    { label: 'Campamentos verano', value: d.campamentos },
+    { label: 'Viajes (incremental)', value: d.viajes },
+    { label: 'Ocio / Juguetes / Tech', value: d.ocio },
+    { label: 'Canguro', value: d.canguro },
+    { label: 'Otros', value: d.otros },
+  ];
+
+  let html = '';
+
+  // Education sub-detail
+  html += `<div class="detail-sub">
+    <div class="detail-sub-title">Desglose educacion &mdash; ${fmt(eduTotal)}</div>
+    ${items[0].sub.filter(s => s.value > 0).map(s => `
+      <div class="detail-sub-item"><span>${s.label}</span><span>${fmt(s.value)}</span></div>
+    `).join('')}
+    ${items[0].sub.every(s => s.value === 0 || s.value === d.edu.cuotas) ? `<div class="detail-sub-item"><span style="grid-column:1/-1;color:var(--text-dim);font-size:0.8rem">${d.age <= 2 ? 'Solo cuota de guarderia en esta etapa' : ''}</span></div>` : ''}
+  </div>`;
+
+  html += '<div class="detail-grid">';
+  items.slice(1).forEach(it => {
+    html += `<div class="detail-item">
+      <span class="cat-name">${it.label}</span>
+      <span class="cat-value">${it.value > 0 ? fmt(it.value) : '—'}</span>
+    </div>`;
+  });
+
+  html += `<div class="detail-item subtotal" style="grid-column:1/-1">
+    <span class="cat-name">Total bruto</span>
+    <span class="cat-value">${fmt(grosses[i])}</span>
+  </div>`;
+  html += `<div class="detail-item benefit" style="grid-column:1/-1">
+    <span class="cat-name">Beneficios fiscales</span>
+    <span class="cat-value">${fmt(d.beneficios)}</span>
+  </div>`;
+  html += `<div class="detail-item net" style="grid-column:1/-1">
+    <span class="cat-name">Coste neto anual</span>
+    <span class="cat-value">${fmt(nets[i])}</span>
+  </div>`;
+  html += `<div class="detail-item" style="grid-column:1/-1">
+    <span class="cat-name">Coste neto mensual</span>
+    <span class="cat-value">${fmt(Math.round(nets[i] / 12))}</span>
+  </div>`;
+  html += `<div class="detail-item" style="grid-column:1/-1">
+    <span class="cat-name">Acumulado hasta esta edad</span>
+    <span class="cat-value">${fmt(cumulative[i])}</span>
+  </div>`;
+  html += '</div>';
+
+  document.getElementById('detailBody').innerHTML = html;
+  panel.classList.remove('hidden');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  document.querySelectorAll('.bar-row').forEach(r => r.classList.remove('active'));
+  document.querySelector(`.bar-row[data-index="${i}"]`).classList.add('active');
+}
+
+function closeDetail() {
+  document.getElementById('detailPanel').classList.add('hidden');
+  document.querySelectorAll('.bar-row').forEach(r => r.classList.remove('active'));
+}
+
+// Render notes
+const notesContainer = document.getElementById('notesContainer');
+NOTES.forEach((n, i) => {
+  const card = document.createElement('div');
+  card.className = 'note-card';
+  card.innerHTML = `
+    <div class="note-header" onclick="this.parentElement.classList.toggle('open')">
+      <span>${i + 1}. ${n.title}</span>
+      <span class="note-chevron">&#9660;</span>
+    </div>
+    <div class="note-body">${n.body}</div>
+  `;
+  notesContainer.appendChild(card);
+});
+</script>
+
+</body>
+</html>
